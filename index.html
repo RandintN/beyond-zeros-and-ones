@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond Zeros and Ones Presentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVEMeaOVTGpullwTCKBF2KYUNGMVTLTQGtiZgKh/bf5LBAC3xZg" crossorigin="anonymous">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom styles for the slider */
+    .slide-container {
+      transition: transform 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+
+<div class="w-full max-w-5xl mx-auto">
+  <h1 class="text-3xl sm:text-4xl font-bold text-center mb-2 text-cyan-400">Beyond Zeros and Ones</h1>
+  <p class="text-center text-gray-400 mb-8">An Interactive Presentation</p>
+
+  <!-- Slider container -->
+  <div class="relative rounded-lg shadow-2xl bg-gray-800 border border-gray-700 overflow-hidden">
+    <!-- Slides wrapper -->
+    <div id="slideContainer" class="flex slide-container">
+
+      <!-- Slide 1: Title Slide -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 flex flex-col items-center justify-center text-center min-h-[60vh]">
+        <img src="https://placehold.co/1200x675/000033/FFFFFF?text={-1, 0, 1}" alt="Balanced Ternary {-1, 0, 1}" class="w-2/3 sm:w-1/2 md:w-1/3 rounded-lg mb-8 shadow-lg">
+        <h2 class="text-4xl md:text-5xl font-bold text-white">Beyond Zeros and Ones</h2>
+        <h3 class="text-xl md:text-2xl font-semibold text-cyan-400 mt-2">Why the Future of Computing is Ternary</h3>
+        <p class="mt-4 text-gray-400">A presentation based on the work of Steven Bos</p>
+      </div>
+
+      <!-- Slide 2: The Binary Wall -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-red-400">We've Hit a Wall. It's Called "Moore's Curse."</h2>
+        <p class="text-lg text-gray-300 mb-6">Binary computing is struggling with three fundamental limits:</p>
+        <ul class="space-y-4 text-lg">
+          <li class="flex items-start"><span class="text-red-400 font-bold mr-3">1.</span> <div><strong class="text-white">The Power Wall:</strong> Energy consumption is unsustainable. We spend up to <strong class="text-yellow-400">1000x more energy</strong> on data communication than on computation.</div></li>
+          <li class="flex items-start"><span class="text-red-400 font-bold mr-3">2.</span> <div><strong class="text-white">The Memory Wall:</strong> The von Neumann bottleneck is worse than ever. The gap between CPU speed and memory access is a major performance drag.</div></li>
+          <li class="flex items-start"><span class="text-red-400 font-bold mr-3">3.</span> <div><strong class="text-white">The EDA Wall:</strong> The complexity of designing and verifying binary chips is becoming unmanageable.</div></li>
+        </ul>
+        <p class="mt-8 text-xl font-semibold italic text-gray-400 text-center">The era of simple scaling is over.</p>
+      </div>
+
+      <!-- Slide 3: The Foundational Question -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-cyan-400">Why Radix-2 in the First Place?</h2>
+        <p class="text-lg text-gray-300 mb-6">The choice of a number system's base (radix) is the most critical decision in computer architecture.</p>
+        <p class="text-lg text-gray-300 mb-8">Binary was chosen for <strong class="text-yellow-400">simplicity of implementation</strong>, not for <strong class="text-yellow-400">theoretical efficiency</strong>. Early bi-stable switches (on/off) made it the practical choice.</p>
+        <blockquote class="border-l-4 border-cyan-400 pl-4 py-2 my-8 bg-gray-700/50 rounded-r-lg">
+          <p class="text-md italic text-gray-300">"No matter what the instruction set... never forget that bit patterns have no inherent meaning. It is the operation on the bit pattern that determines its meaning."</p>
+          <cite class="block text-right mt-2 text-gray-400">— Patterson & Hennessy</cite>
+        </blockquote>
+        <p class="text-lg text-center font-medium text-gray-400">We are still operating on a 70-year-old hardware paradigm.</p>
+      </div>
+
+      <!-- Slide 4: The Mathematical Optimum -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center items-center text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">The Most Efficient Radix isn't 2.</h2>
+        <h2 class="text-5xl md:text-7xl font-bold my-6 text-green-400">It's $e \approx 2.718$.</h2>
+        <div class="bg-gray-700/50 p-6 rounded-lg">
+          <p class="text-xl font-semibold mb-4 text-gray-200">This concept is called <strong class="text-green-400">Radix Economy</strong>.</p>
+          <ul class="text-left space-y-3 text-lg text-gray-300">
+            <li>Pioneers like John V. Atanasoff identified *e* as the most efficient base.</li>
+            <li>The closest integer to *e* is **3**, making <strong class="text-green-400">Ternary</strong> the most efficient integer base.</li>
+            <li>A <strong class="text-green-400">Mixed Radix</strong> system can get even closer. For example, with 1 bit and 3 trits:</li>
+          </ul>
+          <div class="mt-4 text-2xl text-yellow-300 bg-gray-800 p-4 rounded-lg">
+            $\frac{2+3+3+3}{4} = 2.75 \approx e$
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: The Ternary Advantage -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-cyan-400">The Power of Balanced Ternary: $\{-1, 0, 1\}$</h2>
+        <div class="grid md:grid-cols-3 gap-6 text-base">
+          <div class="bg-gray-700/50 p-4 rounded-lg">
+            <h3 class="font-bold text-lg text-white mb-2">1. Higher Information Density</h3>
+            <p class="text-gray-300">A single "trit" holds <strong class="text-yellow-400">$\log_2(3) \approx 1.585$ bits</strong> of information. This means fewer wires, pins, and transistors, addressing Rent's Rule on interconnects.</p>
+          </div>
+          <div class="bg-gray-700/50 p-4 rounded-lg">
+            <h3 class="font-bold text-lg text-white mb-2">2. Symmetric & Efficient Arithmetic</h3>
+            <p class="text-gray-300">Negative numbers are native, making "unsigned" operations and 2's complement logic <strong class="text-yellow-400">redundant</strong>.</p>
+          </div>
+          <div class="bg-gray-700/50 p-4 rounded-lg">
+            <h3 class="font-bold text-lg text-white mb-2">3. Natural Modeling</h3>
+            <p class="text-gray-300">Naturally models real-world states: { forward, stop, reverse }, { attract, repel, out-of-range }, etc.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: It's Already Happening -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-green-400">The Post-Binary Shift has Already Begun.</h2>
+        <p class="text-lg text-gray-300 mb-6">Multi-Valued Logic (MVL) isn't a fantasy; it's a multi-billion dollar industry hiding in plain sight.</p>
+        <ul class="space-y-4 text-lg">
+          <li><strong class="text-white">Memory:</strong> Modern SSDs, SD-cards, and RRAM all use multi-level cells to increase density.</li>
+          <li><strong class="text-white">High-Speed Communication:</strong>
+            <ul class="list-disc list-inside ml-6 text-gray-300">
+              <li><strong class="text-cyan-400">Samsung's GDDR7 Memory</strong> will use Radix-3 (PAM-3) signaling.</li>
+              <li><strong class="text-cyan-400">I3C</strong> for IoT uses binary-coded ternary for its fastest, low-power modes.</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="mt-8 text-xl font-semibold italic text-gray-400 text-center">The industry is adopting higher radixes out of necessity.</p>
+      </div>
+
+      <!-- Slide 7: Case Study -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center items-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-center text-cyan-400">Case Study: A Leaner Language (ISA)</h2>
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8">
+          <div class="text-center p-6 bg-gray-700/50 rounded-lg">
+            <p class="text-lg text-gray-300">Minimal RISC-V (RV32i)</p>
+            <p class="text-6xl font-bold text-red-400 my-2">40</p>
+            <p class="text-lg text-gray-300">Instructions</p>
+          </div>
+          <div class="text-5xl font-thin text-green-400">→</div>
+          <div class="text-center p-6 bg-gray-700/50 rounded-lg border-2 border-green-400">
+            <p class="text-lg text-gray-300">Ternary System (REBEL-2)</p>
+            <p class="text-6xl font-bold text-green-400 my-2">9</p>
+            <p class="text-lg text-gray-300">Instructions</p>
+          </div>
+        </div>
+        <div class="mt-8 text-center bg-gray-900/50 p-4 rounded-lg">
+          <h3 class="font-bold text-lg text-white mb-2">Result:</h3>
+          <p class="text-gray-300">Smaller code size, simpler CPU design, and more powerful instructions.</p>
+        </div>
+      </div>
+
+      <!-- Slide 8: Roadblocks -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-red-400">If Ternary is So Good, Why Isn't Everything Ternary?</h2>
+        <p class="text-lg text-gray-300 mb-6">The challenges are <strong class="text-yellow-400">practical and economical</strong>, not fundamental.</p>
+        <ul class="space-y-3 text-lg text-gray-300">
+          <li><strong class="text-white">1. Hardware:</strong> Lack of an efficient, mass-producible "tri-stable" transistor.</li>
+          <li><strong class="text-white">2. Noise Margin:</strong> Squeezing three voltage levels into the space of two is challenging.</li>
+          <li><strong class="text-white">3. Tooling:</strong> A near-total lack of EDA tools for large-scale ternary circuits.</li>
+          <li><strong class="text-white">4. Inertia & Mindset:</strong> 70 years of investment and education created a powerful "binary-mindset".</li>
+        </ul>
+      </div>
+
+      <!-- Slide 9: Path Forward -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center items-center text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-green-400">The Transition is a Bridge, Not a Leap.</h2>
+        <p class="text-lg text-gray-300 mb-8">A full, immediate switch is unrealistic and unnecessary.</p>
+        <div class="bg-gray-700/50 p-6 rounded-lg w-full max-w-2xl">
+          <h3 class="text-2xl font-bold text-white mb-4">The Solution: Mixed Radix Systems.</h3>
+          <p class="text-lg text-gray-300">Design hybrid chips that use the best radix for the job:</p>
+          <ul class="mt-4 text-left space-y-2 list-disc list-inside">
+            <li><strong class="text-cyan-400">Binary Logic</strong> where it excels (e.g., simple control signals).</li>
+            <li><strong class="text-cyan-400">Ternary Systems</strong> for data paths, memory, and communication.</li>
+          </ul>
+        </div>
+        <p class="text-lg text-gray-300 mt-6">This transition path is smooth because, fundamentally, <strong class="text-yellow-400">binary is a subset of ternary</strong>, allowing for gradual integration.</p>
+      </div>
+
+      <!-- Slide 10: Conclusion -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 min-h-[60vh] flex flex-col justify-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 text-cyan-400">Radix-2 is No Longer the Most Efficient Radix.</h2>
+        <ul class="space-y-4 text-lg text-gray-300">
+          <li><strong class="text-white">The blunt conclusion:</strong> Binary's reign as the *most efficient* choice is over. It remains the *simplest*.</li>
+          <li><strong class="text-white">The core problem:</strong> A costly conversion bottleneck between binary logic and MVL memory/communication.</li>
+          <li><strong class="text-white">The future:</strong> The next leap in performance will come from <strong class="text-green-400">more efficient computation using a higher radix</strong>.</li>
+        </ul>
+        <blockquote class="border-l-4 border-cyan-400 pl-4 py-2 mt-8 bg-gray-700/50 rounded-r-lg">
+          <p class="text-md italic text-gray-300">"An early mentor told me to run towards problems, because that's where you'll find opportunity."</p>
+          <cite class="block text-right mt-2 text-gray-400">— Lisa Su, CEO of AMD</cite>
+        </blockquote>
+      </div>
+
+      <!-- Slide 11: Q&A -->
+      <div class="w-full flex-shrink-0 p-8 sm:p-12 md:p-16 flex flex-col items-center justify-center text-center min-h-[60vh]">
+        <img src="https://placehold.co/1200x675/000033/FFFFFF?text=Q%26A" alt="Q&A Image" class="w-2/3 sm:w-1/2 md:w-1/3 rounded-lg mb-8 shadow-lg">
+        <h2 class="text-4xl md:text-5xl font-bold">Thank You.</h2>
+        <p class="text-2xl mt-4 text-cyan-400">Questions?</p>
+      </div>
+
+    </div>
+
+    <!-- Navigation buttons -->
+    <button id="prevBtn" class="absolute top-1/2 left-2 sm:left-4 -translate-y-1/2 bg-gray-700/50 hover:bg-gray-600/80 p-2 rounded-full focus:outline-none transition-opacity">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button id="nextBtn" class="absolute top-1/2 right-2 sm:right-4 -translate-y-1/2 bg-gray-700/50 hover:bg-gray-600/80 p-2 rounded-full focus:outline-none transition-opacity">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Slide counter -->
+  <div id="slideCounter" class="text-center text-gray-400 mt-4 text-sm">Slide 1 / 11</div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const slideContainer = document.getElementById('slideContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+
+    const totalSlides = slideContainer.children.length;
+    let currentSlide = 0;
+
+    function updateSlidePosition() {
+      slideContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+      slideCounter.textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+      updateButtonStates();
+    }
+
+    function updateButtonStates() {
+      // Disable prev button on first slide
+      prevBtn.disabled = currentSlide === 0;
+      prevBtn.classList.toggle('opacity-25', currentSlide === 0);
+      prevBtn.classList.toggle('cursor-not-allowed', currentSlide === 0);
+
+      // Disable next button on last slide
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      nextBtn.classList.toggle('opacity-25', currentSlide === totalSlides - 1);
+      nextBtn.classList.toggle('cursor-not-allowed', currentSlide === totalSlides - 1);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlidePosition();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlidePosition();
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowLeft') {
+        prevBtn.click();
+      } else if(e.key === 'ArrowRight') {
+        nextBtn.click();
+      }
+    });
+
+    // Initial setup
+    updateSlidePosition();
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGjCjSsuperBscUtiHtAmdnXdQBF/Ape+iFBkDDMD2dkIeWxSdJLVdIYT" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body, { delimiters: [ {left: '$', right: '$', display: false} ] });"></script>
+</body>
+</html>
