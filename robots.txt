@@ -1,5 +1,6 @@
-# www.robotstxt.org/
+# robots.txt for beyond-zeros-and-ones
+# Last updated: 2025-09-25
 
-# Allow crawling of all content
 User-agent: *
-Disallow:
+Allow: /
+# No disallow rules; the entire site is crawlable.
